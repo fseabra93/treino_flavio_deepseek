@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treino 3x/Semana - Seguro e Eficaz para 50 Anos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --gray: #95a5a6;
+            --shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), #1a2530);
+            color: white;
+            padding: 2.5rem 0;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        header p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        /* Main content */
+        .intro {
+            text-align: center;
+            padding: 3rem 0;
+            background-color: white;
+            margin-bottom: 2rem;
+            border-radius: 0 0 20px 20px;
+            box-shadow: var(--shadow);
+        }
+        
+        .intro h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+        
+        .intro p {
+            max-width: 800px;
+            margin: 0 auto 1.5rem;
+            font-size: 1.1rem;
+            color: #555;
+        }
+        
+        .age-badge {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-top: 1rem;
+        }
+        
+        /* Training days */
+        .training-section {
+            padding: 2rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            color: var(--primary);
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background-color: var(--secondary);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .training-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .card-header.day1 { background-color: #3498db; }
+        .card-header.day2 { background-color: #2ecc71; }
+        .card-header.day3 { background-color: #9b59b6; }
+        
+        .card-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        .phase {
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--secondary);
+            padding-left: 1rem;
+        }
+        
+        .phase h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .phase ul {
+            list-style-position: inside;
+            color: #555;
+        }
+        
+        .phase li {
+            margin-bottom: 0.3rem;
+        }
+        
+        .optional {
+            background-color: #fff8e1;
+            padding: 0.8rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            border-left: 4px solid #ffc107;
+        }
+        
+        /* Weekly schedule */
+        .schedule {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            margin-bottom: 3rem;
+        }
+        
+        .week-days {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .day {
+            background-color: var(--light);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .day h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .day p {
+            color: var(--gray);
+            font-weight: 500;
+        }
+        
+        /* Recommendations */
+        .recommendations {
+            background-color: var(--primary);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .recommendations h3 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+        
+        .recommendations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .recommendation-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        
+        .recommendation-item i {
+            color: var(--secondary);
+            font-size: 1.5rem;
+            margin-top: 0.2rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #1a2530;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+        
+        footer p {
+            opacity: 0.8;
+            margin-bottom: 0.5rem;
+        }
+        
+        .disclaimer {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            max-width: 800px;
+            margin: 1rem auto 0;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .training-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .week-days {
+                flex-direction: column;
+            }
+            
+            .schedule, .recommendations {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1><i class="fas fa-walking"></i> Treino 3x/Semana</h1>
+            <p>Um plano seguro e eficaz desenvolvido especialmente para pessoas com 50 anos que desejam manter a saúde e o condicionamento físico</p>
+            <div class="age-badge">50+ anos</div>
+        </div>
+    </header>
+
+    <!-- Introduction -->
+    <section class="intro">
+        <div class="container">
+            <h2>Plano de Treino Semanal</h2>
+            <p>Este programa de treino foi cuidadosamente elaborado para proporcionar resultados eficazes sem comprometer a segurança. Com apenas 30 minutos por dia, três vezes por semana, você pode melhorar significativamente sua saúde cardiovascular, força e bem-estar geral.</p>
+            <p>O programa alterna entre diferentes tipos de treino para maximizar os benefícios e evitar a monotonia.</p>
+        </div>
+    </section>
+
+    <!-- Training Days -->
+    <section class="training-section container">
+        <h2 class="section-title">Dias de Treino</h2>
+        
+        <div class="training-cards">
+            <!-- Day 1 -->
+            <div class="card">
+                <div class="card-header day1">
+                    <h3>Dia 1: Intervalado Leve-Moderado</h3>
+                    <p>30 minutos • Foco: Resistência</p>
+                </div>
+                <div class="card-body">
+                    <div class="phase">
+                        <h4><i class="fas fa-fire-alt"></i> Aquecimento (5 min)</h4>
+                        <ul>
+                            <li>Caminhada leve: 4,5–5 km/h</li>
+                            <li>Último minuto com inclinação de 2%</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="phase">
+                        <h4><i class="fas fa-running"></i> Bloco Principal (20 min)</h4>
+                        <p>Repita 5x:</p>
+                        <ul>
+                            <li>2 min caminhada rápida (5,5–6,5 km/h)</li>
+                            <li>2 min caminhada moderada (5 km/h)</li>
+                        </ul>
+                        <div class="optional">
+                            <strong>Opcional:</strong> transformar 1 min da caminhada rápida em trote leve (7–7,5 km/h)
+                        </div>
+                    </div>
+                    
+                    <div class="phase">
+                        <h4><i class="fas fa-wind"></i> Desaquecimento (5 min)</h4>
+                        <ul>
+                            <li>Caminhada leve: 4 km/h</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Day 2 -->
+            <div class="card">
+                <div class="card-header day2">
+                    <h3>Dia 2: Caminhada com Inclinação</h3>
+                    <p>30 minutos • Foco: Força e Resistência</p>
+                </div>
+                <div class="card-body">
+                    <div class="phase">
+                        <h4><i class="fas fa-fire-alt"></i> Aquecimento (5 min)</h4>
+                        <ul>
+                            <li>Caminhada leve: 4,5–5 km/h</li>
+                            <li>Inclinação 0–1%</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="phase">
+                        <h4><i class="fas fa-mountain"></i> Bloco Principal (20 min)</h4>
+                        <p>Repita 4x:</p>
+                        <ul>
+                            <li>4 min a 5,5–6 km/h com inclinação de 4–6%</li>
+                            <li>1 min a 5 km/h com inclinação 0%</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="phase">
+                        <h4><i class="fas fa-wind"></i> Desaquecimento (5 min)</h4>
+                        <ul>
+                            <li>Caminhada leve sem inclinação</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Day 3 -->
+            <div class="card">
+                <div class="card-header day3">
+                    <h3>Dia 3: HIIT Seguro</h3>
+                    <p>30 minutos • Foco: Capacidade Cardiovascular</p>
+                </div>
+                <div class="card-body">
+                    <div class="phase">
+                        <h4><i class="fas fa-fire-alt"></i> Aquecimento (5 min)</h4>
+                        <ul>
+                            <li>Caminhada rápida: 5,5 km/h</li>
+                            <li>Último minuto com inclinação de 2–3%</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="phase">
+                        <h4><i class="fas fa-bolt"></i> Bloco Principal (20 min)</h4>
+                        <p>Repita 10x:</p>
+                        <ul>
+                            <li>30 s de trote leve OU caminhada rápida forte (6,5–7,5 km/h)</li>
+                            <li>1 min 30 s de caminhada leve (4,5–5 km/h)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="phase">
+                        <h4><i class="fas fa-wind"></i> Desaquecimento (5 min)</h4>
+                        <ul>
+                            <li>Caminhada lenta</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Weekly Schedule -->
+    <section class="container">
+        <div class="schedule">
+            <h2 class="section-title">Organização Semanal Sugerida</h2>
+            <p style="text-align: center; margin-bottom: 1rem; color: #555;">Para melhores resultados, siga esta distribuição dos treinos ao longo da semana:</p>
+            
+            <div class="week-days">
+                <div class="day">
+                    <h4>Segunda-feira</h4>
+                    <p>Intervalado Leve-Moderado</p>
+                    <i class="fas fa-calendar-day" style="color: #3498db; font-size: 2rem; margin-top: 1rem;"></i>
+                </div>
+                
+                <div class="day">
+                    <h4>Quarta-feira</h4>
+                    <p>Caminhada com Inclinação</p>
+                    <i class="fas fa-calendar-day" style="color: #2ecc71; font-size: 2rem; margin-top: 1rem;"></i>
+                </div>
+                
+                <div class="day">
+                    <h4>Sexta-feira</h4>
+                    <p>HIIT Seguro</p>
+                    <i class="fas fa-calendar-day" style="color: #9b59b6; font-size: 2rem; margin-top: 1rem;"></i>
+                </div>
+            </div>
+            
+            <p style="text-align: center; margin-top: 2rem; color: #555; font-style: italic;">Importante: Mantenha pelo menos um dia de descanso entre os treinos para permitir a recuperação do corpo.</p>
+        </div>
+    </section>
+
+    <!-- Recommendations -->
+    <section class="container">
+        <div class="recommendations">
+            <h3>Recomendações Gerais para 50 Anos</h3>
+            
+            <div class="recommendations-grid">
+                <div class="recommendation-item">
+                    <i class="fas fa-thermometer-half"></i>
+                    <div>
+                        <h4>Priorizar Aquecimento e Desaquecimento</h4>
+                        <p>Essas fases são essenciais para preparar o corpo para o exercício e para uma recuperação adequada.</p>
+                    </div>
+                </div>
+                
+                <div class="recommendation-item">
+                    <i class="fas fa-running"></i>
+                    <div>
+                        <h4>Evitar Corridas Muito Rápidas</h4>
+                        <p>Priorize a consistência e segurança em vez da velocidade para proteger articulações e prevenir lesões.</p>
+                    </div>
+                </div>
+                
+                <div class="recommendation-item">
+                    <i class="fas fa-chart-line"></i>
+                    <div>
+                        <h4>Aumentar Intensidade Gradualmente</h4>
+                        <p>Aumente a intensidade apenas a cada 2-3 semanas, conforme seu corpo se adapta aos exercícios.</p>
+                    </div>
+                </div>
+                
+                <div class="recommendation-item">
+                    <i class="fas fa-lungs"></i>
+                    <div>
+                        <h4>Ajustar Esforço Conforme Respiração</h4>
+                        <p>Mantenha um ritmo que permita conversar durante o exercício. Se estiver ofegante, reduza a intensidade.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p><i class="fas fa-heartbeat"></i> Treino 3x/Semana - Seguro e Eficaz para 50 Anos</p>
+            <p>Plano de exercícios desenvolvido com base em princípios de segurança e eficácia para a faixa etária</p>
+            <div class="disclaimer">
+                <p><strong>Importante:</strong> Consulte um médico antes de iniciar qualquer programa de exercícios, especialmente se você tem condições de saúde preexistentes ou está há muito tempo sem praticar atividades físicas.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Adicionando interatividade simples
+        document.addEventListener('DOMContentLoaded', function() {
+            // Adicionar efeito de clique nos cards
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                card.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.98)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                });
+            });
+            
+            // Destacar o dia atual na programação semanal
+            const daysOfWeek = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+            const today = new Date().getDay();
+            const dayElements = document.querySelectorAll('.day h4');
+            
+            dayElements.forEach(dayElement => {
+                if (dayElement.textContent.includes(daysOfWeek[today])) {
+                    dayElement.parentElement.style.backgroundColor = '#fff';
+                    dayElement.parentElement.style.boxShadow = '0 6px 15px rgba(0,0,0,0.15)';
+                    dayElement.style.color = '#e74c3c';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
